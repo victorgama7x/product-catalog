@@ -1,8 +1,5 @@
-let currentPage = 0;
-const pageSize = 10;
-
-async function loadProducts() {
-  const response = await fetch(`/api/v1/product`);
+async function loadProducts(page = 0) {
+  const response = await fetch(`/api/v1/product?page=${page}`);
   const data = await response.json();
 
   const table = document.getElementById("product-table");
@@ -12,12 +9,10 @@ async function loadProducts() {
 
   data.content.forEach((product) => {
     const row = document.createElement("tr");
-
     row.innerHTML = `
       <td>${product.name}</td>
       <td>R$ ${product.price}</td>
     `;
-
     table.appendChild(row);
   });
 
@@ -29,15 +24,3 @@ async function loadProducts() {
 
   currentPage = data.page;
 }
-
-document.getElementById("prev-btn").addEventListener("click", () => {
-  if (currentPage > 0) {
-    loadProducts(currentPage - 1);
-  }
-});
-
-document.getElementById("next-btn").addEventListener("click", () => {
-  loadProducts(currentPage + 1);
-});
-
-loadProducts(currentPage);
