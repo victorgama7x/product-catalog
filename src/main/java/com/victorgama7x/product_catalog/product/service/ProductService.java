@@ -18,8 +18,8 @@ public class ProductService {
         this.productRepository = productRepository;
     }
 
-    public PageResponse<ProductDTO> list() {
-        Pageable pageable = PageRequest.of(0, 100);
+    public PageResponse<ProductDTO> list(int pageNumber) {
+        Pageable pageable = PageRequest.of(pageNumber, 100);
         Page<ProductDTO> page = productRepository.findAll(pageable).map(ProductDTO::from);
 
         return new PageResponse<>(
