@@ -8,6 +8,8 @@ Implementar uma aplicação web full stack simples, porém completa, que permita
 
 - **_Linguagens:_** Java 21, HTML e JavaScript (ES6+).
 
+- **_Banco de dados:_** PostgreSQL
+
 - **_Frameworks e Dependências_**
   - **_Backend:_** Spring Boot 3.5.11, Spring Data JPA, Flyway, PostgreSQL Driver e Spring DevTools.
 
